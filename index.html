@@ -24,6 +24,7 @@ section{padding:28px 0}
 .btn-mini{padding:9px 14px;font-size:.88rem;border-radius:10px}
 .btn-whats{background:#25d366;color:#07351a}
 .btn-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.btn-face{background:#1877f2;color:#fff}
 .btn-perigo{background:#fff;color:#c62828;border:2px solid #f0c4c4;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
 .linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 14px rgba(20,20,40,.07);margin-bottom:16px}
@@ -749,6 +750,47 @@ function postarInstagram(p){
     aviso("avisoEnvio","Não consegui gerar a arte (a loja pode bloquear a foto). Edite o produto e escolha a foto do celular, depois toque de novo.","erro");
   });
 }
+/* ---------- Postar no Facebook: mesma arte + legenda com link ---------- */
+function legendaFacebook(p){
+  var linhas=["🔥 "+p.nome,""];
+  if(p.precoAntigo>p.preco){
+    var off=Math.round(100*(1-p.preco/p.precoAntigo));
+    linhas.push("De "+dinheiro(p.precoAntigo)+" por apenas "+dinheiro(p.preco)+(off?" ("+off+"% OFF)":"")+" 😱");
+  }else linhas.push("Por apenas "+dinheiro(p.preco)+" 😱");
+  var link=linkEnvio(p);
+  if(link)linhas.push("","👉 Garanta o seu aqui: "+link);
+  linhas.push("Corre que o preço pode mudar! ⏰");
+  if(cfg.grupo)linhas.push("","— "+cfg.grupo);
+  linhas.push("","#achadinhos #achadinhosbaratos #promocao #oferta #desconto #"+(p.loja==="shopee"?"shopee":"mercadolivre")+" #comprasonline");
+  linhas.push("Conteúdo gerado por IA");
+  return linhas.join("\n");
+}
+function postarFacebook(p){
+  var legenda=legendaFacebook(p);
+  aviso("avisoEnvio","Gerando a arte do achadinho pro Facebook…","info");
+  gerarArteInstagram(p).then(function(arquivo){
+    var copiou=copiarTexto(legenda).then(function(){return true},function(){return false});
+    return copiou.then(function(ok){
+      var dados={files:[arquivo],text:legenda,title:p.nome};
+      if(navigator.share&&navigator.canShare&&navigator.canShare(dados)){
+        return navigator.share(dados).then(function(){
+          aviso("avisoEnvio","Escolha o Facebook na lista ✓ Legenda "+(ok?"copiada, com seu link de afiliado — é só colar.":"pronta aqui embaixo pra copiar.")+" Ative o selo de IA no aplicativo.","ok");
+          if(!ok)mostrarLegenda(legenda);
+        },function(e){
+          if(e&&e.name==="AbortError"){aviso("avisoEnvio","Compartilhamento cancelado — nada foi enviado. A legenda ficou copiada.","info");return}
+          baixarArquivo(arquivo);
+          aviso("avisoEnvio","Baixei a arte na galeria/downloads ✓ Legenda "+(ok?"copiada":"pronta aqui embaixo")+" — suba a imagem no Facebook e cole a legenda.","ok");
+          if(!ok)mostrarLegenda(legenda);
+        });
+      }
+      baixarArquivo(arquivo);
+      aviso("avisoEnvio","Baixei a arte na galeria/downloads ✓ Legenda "+(ok?"copiada":"pronta aqui embaixo")+" — suba a imagem no Facebook e cole a legenda. Ative o selo de IA no aplicativo.","ok");
+      if(!ok)mostrarLegenda(legenda);
+    });
+  }).catch(function(){
+    aviso("avisoEnvio","Não consegui gerar a arte (a loja pode bloquear a foto). Edite o produto e escolha a foto do celular, depois toque de novo.","erro");
+  });
+}
 function mostrarLegenda(legenda){
   var el=$("avisoEnvio");
   el.innerHTML="";
@@ -776,6 +818,7 @@ function render(){
       '<button class="btn btn-whats" type="button" data-enviar="grupo" data-id="'+p.id+'">Enviar para grupo</button>'+
       '<button class="btn-sec" type="button" data-enviar="particular" data-id="'+p.id+'">Enviar no particular</button>'+
       '<button class="btn btn-insta" type="button" data-insta="'+p.id+'">Postar no Instagram</button>'+
+      '<button class="btn btn-face" type="button" data-face="'+p.id+'">Postar no Facebook</button>'+
       '<div class="mini-acoes"><button class="btn-sec btn-mini" type="button" data-editar="'+p.id+'">Editar</button>'+
       '<button class="btn-perigo" type="button" data-excluir="'+p.id+'">Excluir</button></div>'+
       '</div></div></article>';
@@ -783,11 +826,13 @@ function render(){
 }
 $("grade").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
-  var id=b.getAttribute("data-id")||b.getAttribute("data-editar")||b.getAttribute("data-excluir")||b.getAttribute("data-insta");
+  var id=b.getAttribute("data-id")||b.getAttribute("data-editar")||b.getAttribute("data-excluir")||b.getAttribute("data-insta")||b.getAttribute("data-face");
   var p=null;for(var i=0;i<produtos.length;i++)if(produtos[i].id===id)p=produtos[i];
   if(!p)return;
   if(b.hasAttribute("data-insta")){
     postarInstagram(p);
+  }else if(b.hasAttribute("data-face")){
+    postarFacebook(p);
   }else if(b.hasAttribute("data-enviar")){
     if(!linkEnvio(p)){aviso("avisoEnvio","Este produto está sem link. Edite e cole seu link de afiliado, ou cadastre o link padrão em Meus links.","erro");return}
     enviarProduto(p,b.getAttribute("data-enviar"));
