@@ -84,7 +84,7 @@ summary{font-weight:800;cursor:pointer}
 <div id="vendas">
 <div class="hero" id="inicio"><div class="wrap">
 <h1>Cole o link do produto. <span class="destaque">Ele aparece na vitrine, pronto pra enviar.</span></h1>
-<p class="lead">Mercado Livre ou Shopee: você cola o seu link de afiliado e o AfiliadoPro monta o card com foto, título e preço. Um toque em <strong>Enviar para grupo</strong> ou <strong>Enviar no particular</strong> e o WhatsApp abre com o texto pronto.</p>
+<p class="lead">Mercado Livre ou Shopee: você cola o seu link de afiliado e o AfiliadoPro monta o card com foto, título e preço. Um toque em <strong>Enviar para grupo</strong> ou <strong>Enviar no particular</strong> e abre o compartilhamento com a <strong>foto do produto e a descrição com os preços</strong> prontas — você escolhe o WhatsApp e o grupo ou a pessoa.</p>
 <div class="linha"><a class="btn" href="#plano">Assinar por R$ 19,97/mês</a><a class="btn-sec" href="#entrar">Já tenho código</a></div>
 <p class="ajuda" style="color:#b9b9c9">Plano único: <b>R$ 19,97 por mês</b> no Pix · garantia de 7 dias · sem fidelidade</p>
 </div></div>
@@ -93,7 +93,7 @@ summary{font-weight:800;cursor:pointer}
 <div class="duas" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
 <div class="card"><h3>1. Cole o link</h3><p class="ajuda">O seu link de afiliado do Mercado Livre ou da Shopee, direto do aplicativo da loja.</p></div>
 <div class="card"><h3>2. O card aparece</h3><p class="ajuda">Foto, título e preço no estilo da loja. Se a loja bloquear a leitura automática, você completa em segundos.</p></div>
-<div class="card"><h3>3. Envie com um toque</h3><p class="ajuda">Grupo ou particular: o WhatsApp abre com nome, preço e seu link já escritos.</p></div>
+<div class="card"><h3>3. Envie com um toque</h3><p class="ajuda">Grupo ou particular: vai a foto principal do produto com a descrição pronta — nome, preço anterior, preço da promoção e seu link.</p></div>
 </div>
 </div></section>
 </div>
@@ -116,8 +116,8 @@ summary{font-weight:800;cursor:pointer}
 <label for="fNome">Nome do produto</label>
 <input id="fNome" type="text" placeholder="Nome do produto">
 <div class="duas">
-<div><label for="fPreco">Preço atual (R$)</label><input id="fPreco" type="text" inputmode="decimal" placeholder="Ex.: 299,90"></div>
-<div><label for="fPrecoAntigo">Preço antigo (opcional)</label><input id="fPrecoAntigo" type="text" inputmode="decimal" placeholder="Ex.: 499,90"></div>
+<div><label for="fPreco">Preço atual — promoção (R$)</label><input id="fPreco" type="text" inputmode="decimal" placeholder="Ex.: 299,90"></div>
+<div><label for="fPrecoAntigo">Preço anterior (opcional)</label><input id="fPrecoAntigo" type="text" inputmode="decimal" placeholder="Ex.: 499,90"></div>
 </div>
 <label for="fFotoUrl">Foto do produto (link da imagem)</label>
 <input id="fFotoUrl" type="url" placeholder="https://…">
@@ -145,7 +145,7 @@ summary{font-weight:800;cursor:pointer}
 <p class="ajuda" id="contagem"></p>
 <div class="grade" id="grade"></div>
 <p class="ajuda oculto" id="vitrineVazia">Sua vitrine está vazia. Cole o primeiro link ali em cima e o produto aparece aqui.</p>
-<p class="ajuda" style="margin-top:18px">Ao tocar em enviar, o WhatsApp abre com o texto pronto e você escolhe o grupo ou a pessoa e confirma. A página não posta sozinha.</p>
+<p class="ajuda" style="margin-top:18px">Ao tocar em enviar, abre o compartilhamento do celular com a foto e a descrição prontas: escolha o WhatsApp e o grupo ou a pessoa. Se o aparelho não suportar foto no compartilhamento, abre o WhatsApp só com texto e link. A página não posta sozinha.</p>
 <div class="aviso" id="avisoEnvio"></div>
 
 <details id="meus-links" style="margin-top:22px"><summary>Meus links de afiliado (padrão)</summary>
@@ -212,7 +212,7 @@ summary{font-weight:800;cursor:pointer}
 <h2>Perguntas frequentes</h2>
 <details><summary>Preciso ser afiliado do Mercado Livre ou da Shopee?</summary><p>Sim. O AfiliadoPro monta a vitrine e o texto do envio; a comissão vem dos programas de afiliados das lojas, com os seus links.</p></details>
 <details><summary>A foto e o preço vêm sozinhos?</summary><p>Na maioria das vezes sim: ao colar o link, o app tenta ler a página do produto. As lojas às vezes bloqueiam essa leitura — aí o nome já vem preenchido pelo link e você só confirma preço e foto, em segundos.</p></details>
-<details><summary>O envio posta sozinho no meu grupo?</summary><p>Não. O WhatsApp abre com o texto pronto e você escolhe o destino e confirma.</p></details>
+<details><summary>O envio posta sozinho no meu grupo?</summary><p>Não. Abre o compartilhamento com a foto e a descrição prontas e você escolhe o WhatsApp, o destino e confirma. Se o celular não suportar compartilhar foto, vai só o texto com o link.</p></details>
 <details><summary>Como funciona o pagamento mensal?</summary><p>R$ 19,97 no Pix, comprovante no WhatsApp, código de 30 dias. Não pagou, a vitrine trava no vencimento — sem multa.</p></details>
 <details><summary>Meus produtos ficam onde?</summary><p>Salvos no seu aparelho. Trocar de celular sem backup significa montar a vitrine de novo.</p></details>
 </div></section>
@@ -319,9 +319,83 @@ function meta(html,prop){
   if(!m){re=new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']'+prop+'["\']',"i");m=html.match(re)}
   return m?m[1].replace(/&amp;/g,"&"):"";
 }
-function precoDoHtml(html){
-  var m=html.match(/"price"\s*:\s*"?([\d]+(?:[.,]\d{2})?)"?/)||html.match(/R\$\s*([\d.]+,\d{2})/);
-  return m?parsePreco(m[1]):0;
+function campoJson(html,nomes){
+  for(var i=0;i<nomes.length;i++){
+    var m=html.match(new RegExp('"'+nomes[i]+'"\\s*:\\s*"?([\\d]+(?:[.,]\\d+)?)"?'));
+    if(m)return m[1];
+  }
+  return "";
+}
+function precoShopee(raw){
+  if(/^\d+$/.test(raw)){var n=parseInt(raw,10);return n>=1000?n/100000:0}
+  return parsePreco(raw);
+}
+/* Preço atual (promoção) e anterior. Nunca inventa: sem achar, volta 0 e o campo fica pra completar. */
+function precosDoHtml(html,loja){
+  var atuais=[],antigos=[];
+  function push(lista,v){v=Math.round((v||0)*100)/100;if(v>0&&v<1000000)lista.push(v)}
+  push(atuais,parsePreco(meta(html,"product:price:amount")));
+  push(atuais,parsePreco(meta(html,"og:price:amount")));
+  push(antigos,parsePreco(meta(html,"product:original_price:amount")));
+  push(antigos,parsePreco(meta(html,"og:price:original_amount")));
+  var ld=html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)||[];
+  function visitar(no,prof){
+    if(!no||typeof no!=="object"||prof>6)return;
+    if(Array.isArray(no)){no.forEach(function(x){visitar(x,prof+1)});return}
+    if(/product/i.test(String(no["@type"]||""))||no.offers){
+      var ofertas=Array.isArray(no.offers)?no.offers:(no.offers?[no.offers]:[]);
+      ofertas.forEach(function(f){
+        if(!f||typeof f!=="object")return;
+        push(atuais,parsePreco(f.price));push(atuais,parsePreco(f.lowPrice));
+        if(f.priceSpecification)push(atuais,parsePreco(f.priceSpecification.price));
+      });
+    }
+    Object.keys(no).forEach(function(k){visitar(no[k],prof+1)});
+  }
+  ld.forEach(function(bloco){try{visitar(JSON.parse(bloco.replace(/<script[^>]*>|<\/script>/gi,"")),0)}catch(e){}});
+  if(loja==="shopee"){
+    push(atuais,precoShopee(campoJson(html,["price_min","price"])));
+    push(antigos,precoShopee(campoJson(html,["price_before_discount","price_max_before_discount"])));
+  }else{
+    push(atuais,parsePreco(campoJson(html,["sale_price","final_price","price"])));
+    push(antigos,parsePreco(campoJson(html,["original_price","list_price","retail_price","originalPrice"])));
+    var antes=html.match(/Antes:\s*([\d.]+)\s*reais(?:\s*com\s*(\d+)\s*centavos)?/i);
+    if(antes)push(antigos,parsePreco(antes[1]+","+("0"+(antes[2]||"0")).slice(-2)));
+    var agora=html.match(/Agora:\s*([\d.]+)\s*reais(?:\s*com\s*(\d+)\s*centavos)?/i);
+    if(agora)push(atuais,parsePreco(agora[1]+","+("0"+(agora[2]||"0")).slice(-2)));
+  }
+  var riscado=html.match(/<(?:s|del|strike)[^>]*>[\s\S]{0,120}?R\$\s*([\d.]+,\d{2})/i)||
+    html.match(/class="[^"]*(?:previous|original|old-price|preco-antigo|price-old)[^"]*"[^>]*>[\s\S]{0,160}?R\$\s*([\d.]+,\d{2})/i);
+  if(riscado)push(antigos,parsePreco(riscado[1]));
+  if(!atuais.length){
+    var re=/R\$\s*([\d.]+,\d{2})/g,m;
+    while((m=re.exec(html))!==null){
+      var contexto=html.slice(Math.max(0,m.index-40),m.index);
+      if(/\d+\s*x\s*$|em até\s*$|parcela/i.test(contexto))continue;
+      var v=parsePreco(m[1]);
+      if(antigos.indexOf(v)>-1)continue;
+      push(atuais,v);break;
+    }
+  }
+  var preco=atuais.length?atuais[0]:0,precoAntigo=0;
+  for(var i=0;i<antigos.length;i++){
+    if(preco&&antigos[i]>preco&&antigos[i]<=preco*20){precoAntigo=antigos[i];break}
+    if(!preco&&antigos[i]>0){precoAntigo=antigos[i];break}
+  }
+  return {preco:preco,precoAntigo:precoAntigo};
+}
+function fotoDoHtml(html,loja){
+  var foto=meta(html,"og:image:secure_url")||meta(html,"og:image")||meta(html,"twitter:image");
+  if(foto)return foto;
+  if(loja==="shopee"){
+    var h=html.match(/"image"\s*:\s*"([a-z0-9_-]{20,})"/i)||html.match(/"images"\s*:\s*\[\s*"([a-z0-9_-]{20,})"/i);
+    if(h)return "https://down-br.img.susercontent.com/file/"+h[1];
+  }else{
+    var p=html.match(/"pictures"\s*:\s*\[\s*\{[^}]*"(?:secure_url|url)"\s*:\s*"([^"]+)"/)||
+      html.match(/"secure_url"\s*:\s*"(https:[^"]+\.(?:jpg|webp|png)[^"]*)"/i);
+    if(p)return p[1].replace(/\\\//g,"/");
+  }
+  return "";
 }
 function buscarNoServidor(url){
   var ctrl=("AbortController" in window)?new AbortController():null;
@@ -400,10 +474,11 @@ $("btnBuscar").addEventListener("click",function(){
     aviso("avisoBusca","Produto carregado! Confira e toque em Salvar na vitrine — depois é só enviar para o grupo.","ok");
   }).catch(function(){
     return buscarViaProxy(url).then(function(html){
-    var titulo=meta(html,"og:title"), foto=meta(html,"og:image"), preco=parsePreco(meta(html,"product:price:amount"))||precoDoHtml(html);
+    var titulo=meta(html,"og:title")||meta(html,"twitter:title"), foto=fotoDoHtml(html,loja), precos=precosDoHtml(html,loja), preco=precos.preco;
     if(titulo)$("fNome").value=titulo.replace(/\s*\|\s*(Mercado Livre|Shopee).*$/i,"").trim();
     if(foto){fotoAtual=foto;fotoUpload="";$("fFotoUrl").value=foto;mostrarPreview(foto)}
     if(preco)$("fPreco").value=String(preco.toFixed(2)).replace(".",",");
+    if(precos.precoAntigo&&precos.precoAntigo>preco)$("fPrecoAntigo").value=String(precos.precoAntigo.toFixed(2)).replace(".",",");
     if(foto||preco)aviso("avisoBusca","Produto encontrado! Confira foto e preço e toque em Salvar na vitrine.","ok");
     else aviso("avisoBusca","A loja não liberou foto/preço. O nome já veio do link — complete preço e foto aqui embaixo, leva segundos.","info");
     }).catch(function(){
@@ -420,7 +495,8 @@ $("btnSalvar").addEventListener("click",function(){
   var nome=$("fNome").value.trim(), preco=parsePreco($("fPreco").value);
   if(!nome){aviso("avisoForm","Falta o nome do produto.","erro");return}
   if(!preco){aviso("avisoForm","Falta o preço atual.","erro");return}
-  var id=$("fId").value, dados={nome:nome,preco:preco,precoAntigo:parsePreco($("fPrecoAntigo").value),loja:$("fLoja").value,link:$("fLink").value.trim(),foto:fotoAtual||$("fFotoUrl").value.trim()};
+  var antigo=parsePreco($("fPrecoAntigo").value);if(antigo<=preco)antigo=0;
+  var id=$("fId").value, dados={nome:nome,preco:preco,precoAntigo:antigo,loja:$("fLoja").value,link:$("fLink").value.trim(),foto:fotoAtual||$("fFotoUrl").value.trim()};
   if(id){for(var i=0;i<produtos.length;i++)if(produtos[i].id===id)produtos[i]=Object.assign(produtos[i],dados)}
   else{dados.id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);produtos.unshift(dados)}
   salvarProdutos();render();
@@ -433,16 +509,73 @@ $("btnSalvar").addEventListener("click",function(){
 function linkEnvio(p){return p.link||(p.loja==="shopee"?cfg.linkShopee:cfg.linkML)||""}
 function textoEnvio(p){
   var linhas=["🔥 "+p.nome,""];
-  if(p.precoAntigo>p.preco)linhas.push("De "+dinheiro(p.precoAntigo)+" por *"+dinheiro(p.preco)+"*");
-  else linhas.push("Por *"+dinheiro(p.preco)+"*");
+  if(p.precoAntigo>p.preco){
+    var off=Math.round(100*(1-p.preco/p.precoAntigo));
+    linhas.push("~De "+dinheiro(p.precoAntigo)+"~");
+    linhas.push("Por apenas *"+dinheiro(p.preco)+"*"+(off?" ("+off+"% OFF)":""));
+  }else linhas.push("Por apenas *"+dinheiro(p.preco)+"*");
   linhas.push("","👉 "+linkEnvio(p));
   if(cfg.grupo)linhas.push("","— "+cfg.grupo);
   return linhas.join("\n");
+}
+
+/* ---------- Enviar foto principal + descrição ---------- */
+var arquivosFoto={};
+function baixarFoto(p){
+  var chave=p.id+"|"+p.foto;
+  if(arquivosFoto[chave])return arquivosFoto[chave];
+  var urls=[p.foto];
+  if(/^https?:\/\//i.test(p.foto)){
+    urls.push("https://api.allorigins.win/raw?url="+encodeURIComponent(p.foto));
+    urls.push("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(p.foto));
+  }
+  var i=0;
+  function tenta(){
+    if(i>=urls.length)return Promise.reject(new Error("foto bloqueada"));
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},10000):null;
+    return fetch(urls[i++],ctrl?{signal:ctrl.signal}:{}).then(function(r){
+      if(timer)clearTimeout(timer);
+      if(!r.ok)throw new Error("http "+r.status);
+      return r.blob();
+    }).then(function(blob){
+      if(!blob||blob.size<1000||(blob.type&&blob.type.indexOf("image/")!==0))throw new Error("nao e imagem");
+      var ext=(blob.type.split("/")[1]||"jpg").replace("jpeg","jpg").split(";")[0];
+      return new File([blob],"produto."+ext,{type:blob.type||"image/jpeg"});
+    }).catch(function(e){if(timer)clearTimeout(timer);return tenta()});
+  }
+  arquivosFoto[chave]=tenta().catch(function(e){delete arquivosFoto[chave];throw e});
+  return arquivosFoto[chave];
+}
+function prepararFoto(p){if(p.foto&&navigator.canShare)baixarFoto(p).catch(function(){})}
+function enviarProduto(p,destino){
+  var texto=textoEnvio(p);
+  function soTexto(motivo){
+    window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank","noopener");
+    if(motivo)aviso("avisoEnvio",motivo,"info");
+  }
+  if(!p.foto){soTexto("Este produto está sem foto — foi só o texto com o link. Edite e adicione a foto pra enviar com imagem.");return}
+  if(!navigator.share||!navigator.canShare){
+    soTexto("Este aparelho/navegador não compartilha foto por aqui — abri o WhatsApp com o texto e o link (a prévia do link pode mostrar a foto).");
+    return;
+  }
+  aviso("avisoEnvio","Preparando a foto e a descrição… escolha o WhatsApp e "+(destino==="grupo"?"o grupo":"a pessoa")+".","info");
+  baixarFoto(p).then(function(arquivo){
+    var dados={files:[arquivo],text:texto,title:p.nome};
+    if(!navigator.canShare(dados))throw new Error("sem suporte a arquivo");
+    return navigator.share(dados);
+  }).then(function(){
+    aviso("avisoEnvio","Foto e descrição compartilhadas ✓","ok");
+  }).catch(function(e){
+    if(e&&e.name==="AbortError"){aviso("avisoEnvio","Envio cancelado — nada foi compartilhado.","info");return}
+    soTexto("Não consegui anexar a foto (a loja pode bloquear a imagem) — abri o WhatsApp com o texto e o link.");
+  });
 }
 function render(){
   var lista=produtos.filter(function(p){return !filtro||p.loja===filtro});
   $("contagem").textContent=lista.length?lista.length+" achadinho(s) na vitrine":"";
   $("vitrineVazia").classList.toggle("oculto",produtos.length>0);
+  if(!$("app").classList.contains("oculto"))lista.forEach(prepararFoto);
   $("grade").innerHTML=lista.map(function(p){
     var off=p.precoAntigo>p.preco?Math.round(100*(1-p.preco/p.precoAntigo)):0;
     var foto=p.foto?'<img loading="lazy" src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" onerror="this.parentNode.innerHTML=\'<div class=sem-foto>Sem foto</div>\'">':'<div class="sem-foto">Sem foto</div>';
@@ -467,7 +600,7 @@ $("grade").addEventListener("click",function(e){
   if(!p)return;
   if(b.hasAttribute("data-enviar")){
     if(!linkEnvio(p)){aviso("avisoEnvio","Este produto está sem link. Edite e cole seu link de afiliado, ou cadastre o link padrão em Meus links.","erro");return}
-    window.open("https://wa.me/?text="+encodeURIComponent(textoEnvio(p)),"_blank","noopener");
+    enviarProduto(p,b.getAttribute("data-enviar"));
   }else if(b.hasAttribute("data-editar")){
     $("fId").value=p.id;$("fNome").value=p.nome;$("fPreco").value=String(p.preco).replace(".",",");
     $("fPrecoAntigo").value=p.precoAntigo?String(p.precoAntigo).replace(".",","):"";
