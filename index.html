@@ -893,9 +893,30 @@ function sbFetch(path,opts){
   return fetch(SB+path,{method:opts.method||"GET",headers:headers,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
     return r.text().then(function(t){
       var d=null;try{d=t?JSON.parse(t):null}catch(e){}
-      if(!r.ok)throw Object.assign(new Error((d&&(d.message||d.msg||d.error_description))||("Erro "+r.status)),{status:r.status});
+      if(!r.ok){
+        var msg=(d&&(d.message||d.msg||d.error_description))||("Erro "+r.status);
+        /* sessão vencida: renova sozinho com o refresh_token e tenta 1 vez */
+        if(opts.auth&&!opts._retry&&sessao&&sessao.refresh_token&&(r.status===401||/jwt expired/i.test(msg))){
+          return renovarSessao().then(function(){
+            var o2=Object.assign({},opts,{_retry:true});
+            return sbFetch(path,o2);
+          });
+        }
+        throw Object.assign(new Error(msg),{status:r.status});
+      }
       return d;
     });
+  });
+}
+function renovarSessao(){
+  return fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",
+    headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({refresh_token:sessao.refresh_token})})
+  .then(function(r){return r.json()})
+  .then(function(d){
+    if(!d||!d.access_token)throw new Error("sessão vencida — saia e entre de novo");
+    sessao={access_token:d.access_token,refresh_token:d.refresh_token||sessao.refresh_token,email:sessao.email};
+    salvarSessao();
   });
 }
 function validarCodigo(codigo){
