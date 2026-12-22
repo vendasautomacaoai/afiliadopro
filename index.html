@@ -23,6 +23,7 @@ section{padding:28px 0}
 .btn-sec{display:inline-block;background:#fff;color:#1c1c22;border:2px solid #d9d9e4;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;text-decoration:none}
 .btn-mini{padding:9px 14px;font-size:.88rem;border-radius:10px}
 .btn-whats{background:#25d366;color:#07351a}
+.btn-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
 .btn-perigo{background:#fff;color:#c62828;border:2px solid #f0c4c4;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
 .linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 14px rgba(20,20,40,.07);margin-bottom:16px}
@@ -84,7 +85,7 @@ summary{font-weight:800;cursor:pointer}
 <div id="vendas">
 <div class="hero" id="inicio"><div class="wrap">
 <h1>Cole o link do produto. <span class="destaque">Ele aparece na vitrine, pronto pra enviar.</span></h1>
-<p class="lead">Mercado Livre ou Shopee: você cola o seu link de afiliado e o AfiliadoPro monta o card com foto, título e preço. Um toque em <strong>Enviar para grupo</strong> ou <strong>Enviar no particular</strong> e abre o compartilhamento com a <strong>foto do produto e a descrição com os preços</strong> prontas — você escolhe o WhatsApp e o grupo ou a pessoa.</p>
+<p class="lead">Mercado Livre ou Shopee: você cola o seu link de afiliado e o AfiliadoPro monta o card com foto, título e preço. Um toque em <strong>Enviar para grupo</strong> ou <strong>Enviar no particular</strong> e abre o compartilhamento com a <strong>foto do produto e a descrição com os preços</strong> prontas. E com <strong>Postar no Instagram</strong> ele gera a arte do achadinho pronta pra você compartilhar e colar a legenda.</p>
 <div class="linha"><a class="btn" href="#plano">Assinar por R$ 19,97/mês</a><a class="btn-sec" href="#entrar">Já tenho código</a></div>
 <p class="ajuda" style="color:#b9b9c9">Plano único: <b>R$ 19,97 por mês</b> no Pix · garantia de 7 dias · sem fidelidade</p>
 </div></div>
@@ -93,7 +94,7 @@ summary{font-weight:800;cursor:pointer}
 <div class="duas" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
 <div class="card"><h3>1. Cole o link</h3><p class="ajuda">O seu link de afiliado do Mercado Livre ou da Shopee, direto do aplicativo da loja.</p></div>
 <div class="card"><h3>2. O card aparece</h3><p class="ajuda">Foto, título e preço no estilo da loja. Se a loja bloquear a leitura automática, você completa em segundos.</p></div>
-<div class="card"><h3>3. Envie com um toque</h3><p class="ajuda">Grupo ou particular: vai a foto principal do produto com a descrição pronta — nome, preço anterior, preço da promoção e seu link.</p></div>
+<div class="card"><h3>3. Envie com um toque</h3><p class="ajuda">Grupo ou particular no WhatsApp: vai a foto com a descrição pronta. No Instagram: gera a arte do achadinho e a legenda pronta pra colar.</p></div>
 </div>
 </div></section>
 </div>
@@ -172,6 +173,7 @@ summary{font-weight:800;cursor:pointer}
 <li>Cole o link e o produto aparece na vitrine</li>
 <li>Card com foto, preço e selo da loja (ML/Shopee)</li>
 <li>Enviar para grupo ou no particular com um toque</li>
+<li>Arte do achadinho pronta pra postar no Instagram</li>
 <li>Vitrine salva no seu aparelho</li>
 <li>Acesso por 30 dias a cada pagamento</li>
 </ul>
@@ -213,6 +215,7 @@ summary{font-weight:800;cursor:pointer}
 <details><summary>Preciso ser afiliado do Mercado Livre ou da Shopee?</summary><p>Sim. O AfiliadoPro monta a vitrine e o texto do envio; a comissão vem dos programas de afiliados das lojas, com os seus links.</p></details>
 <details><summary>A foto e o preço vêm sozinhos?</summary><p>Na maioria das vezes sim: ao colar o link, o app tenta ler a página do produto. As lojas às vezes bloqueiam essa leitura — aí o nome já vem preenchido pelo link e você só confirma preço e foto, em segundos.</p></details>
 <details><summary>O envio posta sozinho no meu grupo?</summary><p>Não. Abre o compartilhamento com a foto e a descrição prontas e você escolhe o WhatsApp, o destino e confirma. Se o celular não suportar compartilhar foto, vai só o texto com o link.</p></details>
+<details><summary>Como posto o achadinho no Instagram?</summary><p>Toque em <strong>Postar no Instagram</strong> no card: o AfiliadoPro gera a arte do achadinho (foto, preços e chamada EU QUERO) e copia a legenda pronta. Aí você compartilha a imagem pro Instagram — ou baixa e sobe no aplicativo — e cola a legenda. O Instagram não aceita postagem automática de fora sem conta comercial e API oficial, por isso a confirmação final é sua, no aplicativo.</p></details>
 <details><summary>Como funciona o pagamento mensal?</summary><p>R$ 19,97 no Pix, comprovante no WhatsApp, código de 30 dias. Não pagou, a vitrine trava no vencimento — sem multa.</p></details>
 <details><summary>Meus produtos ficam onde?</summary><p>Salvos no seu aparelho. Trocar de celular sem backup significa montar a vitrine de novo.</p></details>
 </div></section>
@@ -571,6 +574,190 @@ function enviarProduto(p,destino){
     soTexto("Não consegui anexar a foto (a loja pode bloquear a imagem) — abri o WhatsApp com o texto e o link.");
   });
 }
+/* ---------- Postar no Instagram: arte 1080x1350 + legenda ---------- */
+function legendaInstagram(p){
+  var linhas=["🔥 "+p.nome,""];
+  if(p.precoAntigo>p.preco){
+    var off=Math.round(100*(1-p.preco/p.precoAntigo));
+    linhas.push("De "+dinheiro(p.precoAntigo)+" por apenas "+dinheiro(p.preco)+(off?" ("+off+"% OFF)":"")+" 😱");
+  }else linhas.push("Por apenas "+dinheiro(p.preco)+" 😱");
+  linhas.push("","Comenta EU QUERO que te mando o link 👇");
+  linhas.push("Corre que o preço pode mudar! ⏰");
+  if(cfg.grupo)linhas.push("","— "+cfg.grupo);
+  linhas.push("","#achadinhos #achadinhosbaratos #promocao #oferta #desconto #"+(p.loja==="shopee"?"shopee":"mercadolivre")+" #comprasonline");
+  linhas.push("Conteúdo gerado por IA");
+  return linhas.join("\n");
+}
+function carregarImagem(src){
+  return new Promise(function(res,rej){
+    var img=new Image();
+    if(/^https?:\/\//i.test(src))img.crossOrigin="anonymous";
+    img.onload=function(){res(img)};
+    img.onerror=function(){rej(new Error("foto nao carregou"))};
+    img.src=src;
+  });
+}
+function imagemProduto(p){
+  if(!p.foto)return Promise.reject(new Error("sem foto"));
+  var urls=[p.foto];
+  if(/^https?:\/\//i.test(p.foto)){
+    urls.push("https://api.allorigins.win/raw?url="+encodeURIComponent(p.foto));
+    urls.push("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(p.foto));
+  }
+  var i=0;
+  function tenta(){
+    if(i>=urls.length)return Promise.reject(new Error("foto bloqueada"));
+    return carregarImagem(urls[i++]).catch(tenta);
+  }
+  return tenta();
+}
+function quebrarTexto(ctx,texto,maxLargura,maxLinhas){
+  var palavras=String(texto).split(/\s+/),linhas=[],atual="";
+  for(var i=0;i<palavras.length;i++){
+    var teste=atual?atual+" "+palavras[i]:palavras[i];
+    if(ctx.measureText(teste).width<=maxLargura||!atual)atual=teste;
+    else{linhas.push(atual);atual=palavras[i];if(linhas.length===maxLinhas-1)break}
+  }
+  if(atual&&linhas.length<maxLinhas)linhas.push(atual);
+  if(linhas.length===maxLinhas){
+    var ultima=linhas[maxLinhas-1];
+    while(ctx.measureText(ultima+"…").width>maxLargura&&ultima.length>4)ultima=ultima.slice(0,-1);
+    if(palavras.join(" ").length>linhas.join(" ").length)linhas[maxLinhas-1]=ultima+"…";
+  }
+  return linhas;
+}
+function gerarArteInstagram(p){
+  return imagemProduto(p).catch(function(){return null}).then(function(img){
+    var W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;
+    var ctx=c.getContext("2d");
+    var grad=ctx.createLinearGradient(0,0,W,H);
+    grad.addColorStop(0,"#ff7a00");grad.addColorStop(1,"#e8321e");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=0.13;ctx.fillStyle="#ffffff";
+    for(var r=0;r<12;r++){ctx.beginPath();ctx.moveTo(W/2,430);ctx.arc(W/2,430,900,(r/12)*Math.PI*2,((r+0.5)/12)*Math.PI*2);ctx.closePath();ctx.fill()}
+    ctx.restore();
+    ctx.textAlign="center";
+    ctx.fillStyle="#ffffff";ctx.font="800 54px system-ui,Arial,sans-serif";
+    ctx.fillText("ACHADINHO DO DIA 🏷️",W/2,92);
+    /* foto em cartão branco */
+    var fx=70,fy=130,fw=W-140,fh=640;
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(fx,fy,fw,fh,36);else ctx.rect(fx,fy,fw,fh);
+    ctx.fill();
+    if(img){
+      ctx.save();
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(fx,fy,fw,fh,36);else ctx.rect(fx,fy,fw,fh);
+      ctx.clip();
+      var esc2=Math.min((fw-40)/img.width,(fh-40)/img.height);
+      var iw=img.width*esc2,ih=img.height*esc2;
+      ctx.drawImage(img,fx+(fw-iw)/2,fy+(fh-ih)/2,iw,ih);
+      ctx.restore();
+    }else{
+      ctx.fillStyle="#9a9ab0";ctx.font="700 44px system-ui,Arial,sans-serif";
+      ctx.fillText("Sem foto",W/2,fy+fh/2);
+    }
+    /* selo da loja */
+    var lojaTxt=p.loja==="shopee"?"Shopee":"Mercado Livre";
+    ctx.font="800 34px system-ui,Arial,sans-serif";
+    var seloW=ctx.measureText(lojaTxt).width+52;
+    ctx.fillStyle=p.loja==="shopee"?"#ee4d2d":"#ffe600";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(fx+22,fy+22,seloW,58,29);else ctx.rect(fx+22,fy+22,seloW,58);
+    ctx.fill();
+    ctx.fillStyle=p.loja==="shopee"?"#ffffff":"#2d3277";
+    ctx.fillText(lojaTxt,fx+22+seloW/2,fy+62);
+    /* % OFF */
+    var off=p.precoAntigo>p.preco?Math.round(100*(1-p.preco/p.precoAntigo)):0;
+    if(off){
+      ctx.fillStyle="#00a650";
+      ctx.beginPath();ctx.arc(fx+fw-86,fy+86,72,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#ffffff";ctx.font="800 44px system-ui,Arial,sans-serif";
+      ctx.fillText("-"+off+"%",fx+fw-86,fy+102);
+    }
+    /* título */
+    ctx.fillStyle="#ffffff";ctx.font="700 46px system-ui,Arial,sans-serif";
+    var linhas=quebrarTexto(ctx,p.nome,W-140,2);
+    var ty=fy+fh+66;
+    linhas.forEach(function(l){ctx.fillText(l,W/2,ty);ty+=56});
+    /* preços */
+    ty+=16;
+    if(p.precoAntigo>p.preco){
+      ctx.font="600 42px system-ui,Arial,sans-serif";ctx.fillStyle="#ffe3c2";
+      var ant="De "+dinheiro(p.precoAntigo);
+      ctx.fillText(ant,W/2,ty);
+      var aw=ctx.measureText(ant).width;
+      ctx.strokeStyle="#ffe3c2";ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(W/2-aw/2,ty-14);ctx.lineTo(W/2+aw/2,ty-14);ctx.stroke();
+      ty+=44;
+    }
+    ctx.font="800 96px system-ui,Arial,sans-serif";ctx.fillStyle="#ffe600";
+    ctx.fillText(dinheiro(p.preco),W/2,ty+72);
+    ty+=150;
+    /* chamada */
+    var chamada="Comenta EU QUERO 👇";
+    ctx.font="800 48px system-ui,Arial,sans-serif";
+    var cw=ctx.measureText(chamada).width+84;
+    ctx.fillStyle="#13131c";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect((W-cw)/2,H-138,cw,92,46);else ctx.rect((W-cw)/2,H-138,cw,92);
+    ctx.fill();
+    ctx.fillStyle="#ffffff";
+    ctx.fillText(chamada,W/2,H-76);
+    return new Promise(function(res,rej){
+      c.toBlob(function(blob){
+        if(!blob){rej(new Error("arte nao gerou"));return}
+        res(new File([blob],"achadinho-instagram.jpg",{type:"image/jpeg"}));
+      },"image/jpeg",0.92);
+    });
+  });
+}
+function copiarTexto(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+  return Promise.reject(new Error("sem clipboard"));
+}
+function baixarArquivo(arquivo){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(arquivo);a.download=arquivo.name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+function postarInstagram(p){
+  var legenda=legendaInstagram(p);
+  aviso("avisoEnvio","Gerando a arte do achadinho pro Instagram…","info");
+  gerarArteInstagram(p).then(function(arquivo){
+    var copiou=copiarTexto(legenda).then(function(){return true},function(){return false});
+    return copiou.then(function(ok){
+      var dados={files:[arquivo],text:legenda,title:p.nome};
+      if(navigator.share&&navigator.canShare&&navigator.canShare(dados)){
+        return navigator.share(dados).then(function(){
+          aviso("avisoEnvio","Arte compartilhada ✓ Legenda "+(ok?"copiada — é só colar no Instagram.":"pronta aqui embaixo pra copiar.")+" Ative o selo de IA no aplicativo.","ok");
+          if(!ok)mostrarLegenda(legenda);
+        },function(e){
+          if(e&&e.name==="AbortError"){aviso("avisoEnvio","Compartilhamento cancelado — nada foi enviado. A legenda ficou copiada.","info");return}
+          baixarArquivo(arquivo);
+          aviso("avisoEnvio","Baixei a arte na galeria/downloads ✓ Legenda "+(ok?"copiada":"pronta aqui embaixo")+" — suba a imagem no Instagram e cole a legenda.","ok");
+          if(!ok)mostrarLegenda(legenda);
+        });
+      }
+      baixarArquivo(arquivo);
+      aviso("avisoEnvio","Baixei a arte na galeria/downloads ✓ Legenda "+(ok?"copiada":"pronta aqui embaixo")+" — suba a imagem no Instagram e cole a legenda. Ative o selo de IA no aplicativo.","ok");
+      if(!ok)mostrarLegenda(legenda);
+    });
+  }).catch(function(){
+    aviso("avisoEnvio","Não consegui gerar a arte (a loja pode bloquear a foto). Edite o produto e escolha a foto do celular, depois toque de novo.","erro");
+  });
+}
+function mostrarLegenda(legenda){
+  var el=$("avisoEnvio");
+  el.innerHTML="";
+  var pre=document.createElement("pre");
+  pre.style.cssText="white-space:pre-wrap;font:inherit;margin:8px 0 0";
+  pre.textContent=legenda;
+  el.appendChild(document.createTextNode("Legenda pronta pra copiar:"));
+  el.appendChild(pre);
+}
 function render(){
   var lista=produtos.filter(function(p){return !filtro||p.loja===filtro});
   $("contagem").textContent=lista.length?lista.length+" achadinho(s) na vitrine":"";
@@ -588,6 +775,7 @@ function render(){
       '<div class="acoes">'+
       '<button class="btn btn-whats" type="button" data-enviar="grupo" data-id="'+p.id+'">Enviar para grupo</button>'+
       '<button class="btn-sec" type="button" data-enviar="particular" data-id="'+p.id+'">Enviar no particular</button>'+
+      '<button class="btn btn-insta" type="button" data-insta="'+p.id+'">Postar no Instagram</button>'+
       '<div class="mini-acoes"><button class="btn-sec btn-mini" type="button" data-editar="'+p.id+'">Editar</button>'+
       '<button class="btn-perigo" type="button" data-excluir="'+p.id+'">Excluir</button></div>'+
       '</div></div></article>';
@@ -595,10 +783,12 @@ function render(){
 }
 $("grade").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
-  var id=b.getAttribute("data-id")||b.getAttribute("data-editar")||b.getAttribute("data-excluir");
+  var id=b.getAttribute("data-id")||b.getAttribute("data-editar")||b.getAttribute("data-excluir")||b.getAttribute("data-insta");
   var p=null;for(var i=0;i<produtos.length;i++)if(produtos[i].id===id)p=produtos[i];
   if(!p)return;
-  if(b.hasAttribute("data-enviar")){
+  if(b.hasAttribute("data-insta")){
+    postarInstagram(p);
+  }else if(b.hasAttribute("data-enviar")){
     if(!linkEnvio(p)){aviso("avisoEnvio","Este produto está sem link. Edite e cole seu link de afiliado, ou cadastre o link padrão em Meus links.","erro");return}
     enviarProduto(p,b.getAttribute("data-enviar"));
   }else if(b.hasAttribute("data-editar")){
