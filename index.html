@@ -250,6 +250,31 @@ summary{font-weight:800;cursor:pointer}
 <input id="novoTelefone" type="tel" inputmode="tel" placeholder="Ex.: 11 99999-9999">
 <div class="linha"><button class="btn" type="button" id="btnGerarCodigo">Gerar código (30 dias)</button></div>
 <div class="aviso" id="avisoCodigo"></div>
+<h3 style="margin-top:26px">APIs das lojas (cadastro manual)</h3>
+<p class="ajuda">Cole aqui as chaves das suas contas de afiliado. Ficam salvas <strong>só neste aparelho</strong> (navegador), nunca vão pro servidor nem pra página pública. Não compartilhe prints desta tela.</p>
+<h4>Shopee Afiliados (Open API)</h4>
+<label for="apiShopeeId">App ID</label>
+<input id="apiShopeeId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="App ID da Shopee">
+<label for="apiShopeeSecret">App Secret</label>
+<input id="apiShopeeSecret" type="password" autocomplete="off" placeholder="App Secret da Shopee">
+<h4>Mercado Livre</h4>
+<label for="apiMlId">App ID / Client ID</label>
+<input id="apiMlId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Client ID do Mercado Livre">
+<label for="apiMlSecret">Client Secret</label>
+<input id="apiMlSecret" type="password" autocomplete="off" placeholder="Client Secret do Mercado Livre">
+<h4>Amazon Associados (PA-API)</h4>
+<label for="apiAmazonKey">Access Key</label>
+<input id="apiAmazonKey" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Access Key da Amazon">
+<label for="apiAmazonSecret">Secret Key</label>
+<input id="apiAmazonSecret" type="password" autocomplete="off" placeholder="Secret Key da Amazon">
+<label for="apiAmazonTag">Partner Tag (ID de associado)</label>
+<input id="apiAmazonTag" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ex.: sualoja-20">
+<div class="linha">
+<button class="btn" type="button" id="btnSalvarApis">Salvar APIs neste aparelho</button>
+<button class="btn-sec" type="button" id="btnMostrarApis">Mostrar/ocultar chaves</button>
+<button class="btn-perigo" type="button" id="btnApagarApis">Apagar chaves</button>
+</div>
+<div class="aviso" id="avisoApis"></div>
 <h3 style="margin-top:26px">Códigos no servidor</h3>
 <div id="listaCodigos"><p class="ajuda">Carregando…</p></div>
 </div>
@@ -925,8 +950,37 @@ $("btnEntrarAdm").addEventListener("click",function(){
 function entrarPainel(){
   $("admLogin").classList.add("oculto");$("admPainel").classList.remove("oculto");
   $("admSessaoInfo").textContent="Logado como "+(sessao.email||DONO)+" · códigos conferidos no servidor.";
+  carregarApis();
   carregarCodigos();
 }
+/* ---------- APIs das lojas: cadastro manual, só neste aparelho ---------- */
+var LS_APIS="afiliadopro-apis-v1";
+var CAMPOS_API=["apiShopeeId","apiShopeeSecret","apiMlId","apiMlSecret","apiAmazonKey","apiAmazonSecret","apiAmazonTag"];
+function carregarApis(){
+  var dados={};
+  try{dados=JSON.parse(localStorage.getItem(LS_APIS)||"{}")}catch(e){dados={}}
+  CAMPOS_API.forEach(function(id){if($(id))$(id).value=dados[id]||""});
+  var preenchidas=CAMPOS_API.filter(function(id){return dados[id]}).length;
+  if(preenchidas)aviso("avisoApis",preenchidas+" campo(s) de API salvo(s) neste aparelho ✓","ok");
+}
+$("btnSalvarApis").addEventListener("click",function(){
+  var dados={};
+  CAMPOS_API.forEach(function(id){dados[id]=$(id).value.trim()});
+  localStorage.setItem(LS_APIS,JSON.stringify(dados));
+  var preenchidas=CAMPOS_API.filter(function(id){return dados[id]}).length;
+  aviso("avisoApis","APIs salvas neste aparelho ✓ ("+preenchidas+" campo(s) preenchido(s)). Elas não saem daqui.","ok");
+});
+$("btnMostrarApis").addEventListener("click",function(){
+  ["apiShopeeSecret","apiMlSecret","apiAmazonSecret"].forEach(function(id){
+    var el=$(id);el.type=el.type==="password"?"text":"password";
+  });
+});
+$("btnApagarApis").addEventListener("click",function(){
+  if(!confirm("Apagar todas as chaves de API salvas neste aparelho?"))return;
+  localStorage.removeItem(LS_APIS);
+  CAMPOS_API.forEach(function(id){$(id).value=""});
+  aviso("avisoApis","Chaves apagadas deste aparelho.","info");
+});
 $("btnSairAdm").addEventListener("click",function(){
   sessao=null;salvarSessao();modoTeste=null;
   $("admPainel").classList.add("oculto");$("admLogin").classList.remove("oculto");
